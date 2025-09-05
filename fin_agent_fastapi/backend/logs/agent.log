@@ -1,0 +1,33 @@
+2025-07-22 23:52:17,590 - INFO - sentence_transformers.SentenceTransformer - Use pytorch device_name: cpu
+2025-07-22 23:52:17,591 - INFO - sentence_transformers.SentenceTransformer - Load pretrained SentenceTransformer: /app/fin_agent_fastapi/backend/src/../model/bge-small-en-v1.5
+2025-07-22 23:53:24,867 - INFO - fin_agent_fastapi.backend.src.agent - LangGraph workflow built successfully with conditional routing
+2025-07-22 23:53:38,042 - DEBUG - python_multipart.multipart - Calling on_field_start with no data
+2025-07-22 23:53:38,042 - DEBUG - python_multipart.multipart - Calling on_field_name with data[0:7]
+2025-07-22 23:53:38,042 - DEBUG - python_multipart.multipart - Calling on_field_data with data[8:117]
+2025-07-22 23:53:38,042 - DEBUG - python_multipart.multipart - Calling on_field_end with no data
+2025-07-22 23:53:38,042 - DEBUG - python_multipart.multipart - Calling on_end with no data
+2025-07-22 23:53:38,044 - DEBUG - urllib3.connectionpool - Starting new HTTPS connection (1): s201.q4cdn.com:443
+2025-07-22 23:53:38,184 - DEBUG - urllib3.connectionpool - https://s201.q4cdn.com:443 "GET /141608511/files/doc_financials/2024/ar/NVIDIA-2024-Annual-Report.pdf HTTP/1.1" 200 34826878
+2025-07-22 23:54:17,732 - INFO - fin_agent_fastapi.backend.src.documentProcessor - Created 904 document chunks
+2025-07-22 23:54:17,909 - DEBUG - chromadb.config - Starting component System
+2025-07-22 23:54:17,909 - DEBUG - chromadb.config - Starting component Posthog
+2025-07-22 23:54:29,789 - INFO - fin_agent_fastapi.backend.src.rag - Vector store setup completed
+2025-07-22 23:54:39,668 - INFO - fin_agent_fastapi.backend.src.api - Received query: Summarize NVIDIA’s shareholder equity and balance sheet health, and show their current stock price.
+2025-07-22 23:54:41,880 - INFO - fin_agent_fastapi.backend.src.queryAnalyser - LLM Classification (attempt 1): {'needs_rag': True, 'needs_stock_data': True, 'stock_symbol': 'NVDA', 'reasoning': 'Shareholder equity and balance sheet health are from financial documents (RAG). Current stock price is from a stock API.'}
+2025-07-22 23:54:41,880 - INFO - fin_agent_fastapi.backend.src.queryAnalyser - Final Classification after safety checks: {'needs_rag': True, 'needs_stock_data': True, 'stock_symbol': 'NVDA', 'reasoning': 'Shareholder equity and balance sheet health are from financial documents (RAG). Current stock price is from a stock API.'}
+2025-07-22 23:54:41,880 - INFO - fin_agent_fastapi.backend.src.agent - Query analysis: RAG=True, Stock=True, Symbol=NVDA
+2025-07-22 23:54:41,880 - INFO - fin_agent_fastapi.backend.src.agent - Reasoning: Shareholder equity and balance sheet health are from financial documents (RAG). Current stock price is from a stock API.
+2025-07-22 23:54:41,881 - INFO - fin_agent_fastapi.backend.src.agent - Executing RAG pipeline...
+2025-07-22 23:54:41,908 - DEBUG - langchain_community.utils.math - Unable to import simsimd, defaulting to NumPy implementation. If you want to use simsimd please install with `pip install simsimd`.
+2025-07-22 23:54:41,909 - DEBUG - langchain_community.utils.math - Unable to import simsimd, defaulting to NumPy implementation. If you want to use simsimd please install with `pip install simsimd`.
+2025-07-22 23:54:41,909 - DEBUG - langchain_community.utils.math - Unable to import simsimd, defaulting to NumPy implementation. If you want to use simsimd please install with `pip install simsimd`.
+2025-07-22 23:54:41,909 - DEBUG - langchain_community.utils.math - Unable to import simsimd, defaulting to NumPy implementation. If you want to use simsimd please install with `pip install simsimd`.
+2025-07-22 23:54:41,909 - DEBUG - langchain_community.utils.math - Unable to import simsimd, defaulting to NumPy implementation. If you want to use simsimd please install with `pip install simsimd`.
+2025-07-22 23:54:41,909 - DEBUG - langchain_community.utils.math - Unable to import simsimd, defaulting to NumPy implementation. If you want to use simsimd please install with `pip install simsimd`.
+2025-07-22 23:54:44,835 - INFO - fin_agent_fastapi.backend.src.agent - RAG processing completed successfully
+2025-07-22 23:54:44,836 - INFO - fin_agent_fastapi.backend.src.agent - Fetching stock data for NVDA...
+2025-07-22 23:54:44,837 - DEBUG - urllib3.connectionpool - Starting new HTTPS connection (1): www.alphavantage.co:443
+2025-07-22 23:54:45,718 - DEBUG - urllib3.connectionpool - https://www.alphavantage.co:443 "GET /query?function=GLOBAL_QUOTE&symbol=NVDA&apikey=HU7K0RG2XGF6S5EW HTTP/1.1" 200 None
+2025-07-22 23:54:45,718 - INFO - fin_agent_fastapi.backend.src.agent - Stock data fetched successfully
+2025-07-22 23:54:45,719 - INFO - fin_agent_fastapi.backend.src.agent - Synthesizing hybrid response
+2025-07-22 23:54:45,719 - INFO - fin_agent_fastapi.backend.src.api - Received query: Summarize NVIDIA’s shareholder equity and balance sheet health, and show their current stock price.

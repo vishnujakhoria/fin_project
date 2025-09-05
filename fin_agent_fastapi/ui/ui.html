@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Analyst Agent</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 100vh;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 1000px;
+    height: 100%;
+    margin: 0 auto;
+    background: #ffffffee;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.header {
+    padding: 20px;
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    color: white;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.content {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.section {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    display: block;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    outline: none;
+}
+
+.form-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.radio-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn {
+    padding: 8px 16px;
+    background: linear-gradient(to right, #3b82f6, #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.status-box {
+    margin-top: 4px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.status-success {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #065f46;
+}
+
+.status-error {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.file-upload-label {
+    padding: 10px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 10px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.tab.active {
+    background: white;
+    color: #3b82f6;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+
+
+.response-box {
+    background: #f8fafc;
+    padding: 10px;
+    font-size: 0.8rem;
+    font-family: monospace;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.audio-controls {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+audio {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 8px;
+    }
+
+    .header h1 {
+        font-size: 1.2rem;
+    }
+
+    .header p {
+        font-size: 0.8rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tabs {
+        flex-direction: column;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Financial Analyst Agent</h1>
+            <p>Upload documents and get intelligent financial insights</p>
+        </div>
+
+        <div class="content">
+            <!-- Model Configuration Section -->
+            <div class="section">
+                <div class="section-title">⚙️ Model Configuration</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modelType">Model Type</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="modelType" value="openai" id="openai">
+                                <span>OpenAI</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="modelType" value="google" id="google" checked>
+                                <span>Google</span>
+                            </label>
+                        </div>
+                        <button class="btn" id="setModelBtn">Set Model</button>
+                    </div>
+                    
+                </div>
+                <div class="status-box" id="modelStatus"></div>
+            </div>
+
+            <!-- Document Upload Section -->
+            <div class="section">
+                <div class="section-title">📄 Document Upload</div>
+                <div class="form-group">
+                    <label>Upload PDF File</label>
+                    <div class="file-upload">
+                        <label class="file-upload-label" for="pdfFile">
+                            <span>📎</span>
+                            <span id="fileLabel">Click to upload PDF or drag and drop</span>
+                        </label>
+                        <input type="file" id="pdfFile" accept=".pdf">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pdfUrl">Or enter PDF URL</label>
+                    <input type="url" id="pdfUrl" placeholder="https://example.com/document.pdf">
+                </div>
+                <button class="btn" id="ingestBtn">Process Document</button>
+                <div class="status-box" id="ingestStatus"></div>
+            </div>
+
+            <!-- Query Section -->
+            <div class="section">
+                <div class="section-title">💬 Ask Questions</div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="text">Text Query</div>
+                    <div class="tab" data-tab="voice">Voice Query</div>
+                </div>
+
+                <!-- Text Query Tab -->
+                <div class="tab-content active" id="text-tab">
+                    <div class="form-group">
+                        <label for="userQuery">Your Question</label>
+                        <textarea id="userQuery" rows="3" placeholder="What are the key financial metrics?"></textarea>
+                    </div>
+                    <button class="btn" id="askTextBtn">Ask Question</button>
+                    
+                    <div class="form-group">
+                        <label>Response</label>
+                        <div class="response-box" id="textResponse">Your response will appear here...</div>
+                        <!-- <div class="audio-controls">
+                            <audio id="textAudio" controls style="display: flex;"></audio>
+                        </div> -->
+                    </div>
+                </div>
+
+                <!-- Voice Query Tab -->
+                <div class="tab-content" id="voice-tab">
+                    <div class="form-group">
+                        <label>Record Your Question</label>
+                        <div style="display: flex; gap: 10px; align-items: center; margin: 10px 0;">
+                            <button class="btn" id="recordBtn">🎤 Start Recording</button>
+                            <button class="btn" id="stopBtn" style="background: #ef4444; display: none;">⏹ Stop Recording</button>
+                            <span id="recordingStatus"></span>
+                        </div>
+                        <audio id="recordedAudio" controls style="display: none; width: 100%; margin-top: 10px;"></audio>
+                    </div>
+                    <button class="btn" id="askVoiceBtn">Ask via Voice</button>
+                    
+                    <div class="form-group">
+                        <label>Response</label>
+                        <div class="response-box" id="voiceResponse">Your response will appear here...</div>
+                        <div class="audio-controls">
+                            <audio id="voiceAudio" controls style="display: flex;"></audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "http://fastapi:8000";
+        let mediaRecorder;
+        let recordedChunks = [];
+
+        // Tab functionality
+// Tab functionality with control visibility
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.getAttribute('data-tab');
+
+                // Deactivate all tabs and contents
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+                // Activate selected tab and corresponding content
+                tab.classList.add('active');
+                const contentToShow = document.getElementById(`${tabName}-tab`);
+                if (contentToShow) {
+                    contentToShow.classList.add('active');
+                }
+            });
+        });
+
+
+
+        // File upload handling
+        const pdfFileInput = document.getElementById('pdfFile');
+        const fileLabel = document.getElementById('fileLabel');
+        const pdfUrlInput = document.getElementById('pdfUrl');
+
+        pdfFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                fileLabel.textContent = `Selected: ${file.name}`;
+                pdfUrlInput.value = '';
+                pdfUrlInput.disabled = true;
+            } else {
+                fileLabel.textContent = 'Click to upload PDF or drag and drop';
+                pdfUrlInput.disabled = false;
+            }
+        });
+
+        pdfUrlInput.addEventListener('input', (e) => {
+            if (e.target.value.trim()) {
+                pdfFileInput.disabled = true;
+            } else {
+                pdfFileInput.disabled = false;
+            }
+        });
+
+        // Set model functionality
+        document.getElementById('setModelBtn').addEventListener('click', async () => {
+            const modelType = document.querySelector('input[name="modelType"]:checked').value;
+            const statusDiv = document.getElementById('modelStatus');
+            const btn = document.getElementById('setModelBtn');
+            
+            btn.innerHTML = '<span class="loading"></span>Setting...';
+            btn.disabled = true;
+            
+            try {
+                const response = await fetch(`${API_URL}/set_model`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ model_type: modelType })
+                });
+                
+                if (response.ok) {
+                    statusDiv.textContent = `Model -- ${modelType} -- set successfully!`;
+                    statusDiv.className = 'status-box status-success';
+                } else {
+                    const errorText = await response.text();
+                    statusDiv.textContent = `Failed to set model: ${response.status} - ${errorText}`;
+                    statusDiv.className = 'status-box status-error';
+                }
+            } catch (error) {
+                statusDiv.textContent = `Error setting model: ${error.message}`;
+                statusDiv.className = 'status-box status-error';
+            }
+            
+            btn.innerHTML = 'Set Model';
+            btn.disabled = false;
+        });
+
+        // Document ingestion
+        document.getElementById('ingestBtn').addEventListener('click', async () => {
+            const file = pdfFileInput.files[0];
+            const url = pdfUrlInput.value.trim();
+            const statusDiv = document.getElementById('ingestStatus');
+            const btn = document.getElementById('ingestBtn');
+            
+            if (!file && !url) {
+                statusDiv.textContent = 'Please upload a PDF or provide a URL.';
+                statusDiv.className = 'status-box status-error';
+                return;
+            }
+            
+            btn.innerHTML = '<span class="loading"></span>Processing...';
+            btn.disabled = true;
+            
+            try {
+                let response;
+                
+                if (file) {
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    
+                    response = await fetch(`${API_URL}/ingest/file`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                } else {
+                    const formData = new FormData();
+                    formData.append('pdf_url', url);
+                    
+                    response = await fetch(`${API_URL}/ingest/url`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                }
+                
+                const result = await response.json();
+                statusDiv.textContent = result.message || 'Document processed successfully!';
+                statusDiv.className = response.ok ? 'status-box status-success' : 'status-box status-error';
+                
+            } catch (error) {
+                statusDiv.textContent = `Error processing document: ${error.message}`;
+                statusDiv.className = 'status-box status-error';
+            }
+            
+            btn.innerHTML = 'Process Document';
+            btn.disabled = false;
+        });
+
+        // Text query
+        document.getElementById('askTextBtn').addEventListener('click', async () => {
+            const query = document.getElementById('userQuery').value.trim();
+            const responseDiv = document.getElementById('textResponse');
+            const audioElement = document.getElementById('textAudio');
+            const btn = document.getElementById('askTextBtn');
+            
+            if (!query) {
+                responseDiv.textContent = 'Please enter a question.';
+                return;
+            }
+            
+            btn.innerHTML = '<span class="loading"></span>Processing...';
+            btn.disabled = true;
+            responseDiv.textContent = 'Processing your question...';
+            audioElement.style.display = 'none';
+            
+            try {
+                const response = await fetch(`${API_URL}/query`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ query: query })
+                });
+                
+                if (!response.ok) {
+                    responseDiv.textContent = `Query failed: ${response.status}`;
+                    return;
+                }
+                
+                const result = await response.json();
+                responseDiv.textContent = result.response || 'No response received';
+                
+                // Try to get TTS audio
+                try {
+                    const audioResponse = await fetch(`${API_URL}/tts`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ text: result.response })
+                    });
+                    
+                    if (audioResponse.ok) {
+                        const audioBlob = await audioResponse.blob();
+                        const audioUrl = URL.createObjectURL(audioBlob);
+                        audioElement.src = audioUrl;
+                        audioElement.style.display = 'block';
+                    }
+                } catch (audioError) {
+                    console.log('TTS not available:', audioError);
+                }
+                
+            } catch (error) {
+                responseDiv.textContent = `Error: ${error.message}`;
+            }
+            
+            btn.innerHTML = 'Ask Question';
+            btn.disabled = false;
+        });
+
+        // Voice recording functionality
+        document.getElementById('recordBtn').addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                recordedChunks = [];
+                
+                mediaRecorder = new MediaRecorder(stream);
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        recordedChunks.push(event.data);
+                    }
+                };
+                
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'audio/wav' });
+                    const audioUrl = URL.createObjectURL(blob);
+                    const audioElement = document.getElementById('recordedAudio');
+                    audioElement.src = audioUrl;
+                    audioElement.style.display = 'block';
+                    
+                    // Stop all tracks
+                    stream.getTracks().forEach(track => track.stop());
+                };
+                
+                mediaRecorder.start();
+                
+                document.getElementById('recordBtn').style.display = 'none';
+                document.getElementById('stopBtn').style.display = 'inline-block';
+                document.getElementById('recordingStatus').textContent = '🔴 Recording...';
+                
+            } catch (error) {
+                alert('Error accessing microphone: ' + error.message);
+            }
+        });
+
+        document.getElementById('stopBtn').addEventListener('click', () => {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+            }
+            
+            document.getElementById('recordBtn').style.display = 'inline-block';
+            document.getElementById('stopBtn').style.display = 'none';
+            document.getElementById('recordingStatus').textContent = '✅ Recording completed';
+        });
+
+        // Voice query
+        document.getElementById('askVoiceBtn').addEventListener('click', async () => {
+            if (recordedChunks.length === 0) {
+                document.getElementById('voiceResponse').textContent = 'No audio recorded. Please record audio first.';
+                return;
+            }
+            
+            const responseDiv = document.getElementById('voiceResponse');
+            const audioElement = document.getElementById('voiceAudio');
+            const btn = document.getElementById('askVoiceBtn');
+            
+            btn.innerHTML = '<span class="loading"></span>Processing...';
+            btn.disabled = true;
+            responseDiv.textContent = 'Processing your voice query...';
+            audioElement.style.display = 'none';
+            
+            try {
+                const blob = new Blob(recordedChunks, { type: 'audio/wav' });
+                const formData = new FormData();
+                formData.append('audio', blob, 'audio.wav');
+                
+                const response = await fetch(`${API_URL}/voice_query`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    responseDiv.textContent = `Voice query failed with status ${response.status}: ${await response.text()}`;
+                    return;
+                }
+                
+                const result = await response.json();
+                responseDiv.textContent = result.response || 'No response received';
+                
+                // Handle audio response
+                if (result.audio_data) {
+                    try {
+                        const audioBytes = atob(result.audio_data);
+                        const audioArray = new Uint8Array(audioBytes.length);
+                        for (let i = 0; i < audioBytes.length; i++) {
+                            audioArray[i] = audioBytes.charCodeAt(i);
+                        }
+                        const audioBlob = new Blob([audioArray], { type: 'audio/wav' });
+                        const audioUrl = URL.createObjectURL(audioBlob);
+                        audioElement.src = audioUrl;
+                        audioElement.style.display = 'block';
+                    } catch (audioError) {
+                        console.log('Error processing audio data:', audioError);
+                    }
+                } else if (result.audio_url) {
+                    try {
+                        const fullAudioUrl = result.audio_url.startsWith('/') 
+                            ? API_URL + result.audio_url 
+                            : `${API_URL}/${result.audio_url}`;
+                        
+                        const audioResponse = await fetch(fullAudioUrl);
+                        if (audioResponse.ok) {
+                            const audioBlob = await audioResponse.blob();
+                            const audioUrl = URL.createObjectURL(audioBlob);
+                            audioElement.src = audioUrl;
+                            audioElement.style.display = 'block';
+                        }
+                    } catch (audioError) {
+                        console.log('Error fetching audio:', audioError);
+                    }
+                }
+                
+            } catch (error) {
+                responseDiv.textContent = `Error processing audio: ${error.message}`;
+            }
+            
+            btn.innerHTML = 'Ask via Voice';
+            btn.disabled = false;
+        });
+    </script>
+</body>
+</html>

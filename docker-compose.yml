@@ -1,0 +1,32 @@
+services:
+  fastapi:
+    build:
+      context: .
+      dockerfile: Dockerfile.fastapi
+    ports:
+        - "8000:8000"
+    volumes:
+      - ./fin_agent_fastapi/backend/logs:/app/fin_agent_fastapi/backend/logs
+    working_dir: /app
+    command: uvicorn fin_agent_fastapi.backend.src.api:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  gradio:
+    build:
+      context: .
+      dockerfile: Dockerfile.gradio
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./fin_agent_fastapi/backend/logs:/app/fin_agent_fastapi/backend/logs
+    working_dir: /app
+    command: python fin_agent_fastapi/ui/interface.py
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
